@@ -1,0 +1,95 @@
+{
+  "site": {
+    "title": "아힝 AI 자동화 지침서 모음",
+    "subtitle": "영상 속 복붙용 프롬프트·설계도(.md)를 바로 복사하거나 내려받으세요",
+    "home": "https://litt.ly/ski123a",
+    "updated": "2026-12-01"
+  },
+  "guides": [
+    {
+      "no": "01",
+      "id": "01-blog-3channels",
+      "short": "블로그 3개",
+      "title": "AI 비서한테 블로그 세 개를 맡겼습니다",
+      "desc": "rules.md 한 장으로 키워드 뽑기부터 09:00 예약 발행까지",
+      "workflow": [
+        "소재",
+        "초안",
+        "이미지",
+        "검수",
+        "발행"
+      ],
+      "file": "guides/01-blog-3channels.md",
+      "chars": 1180,
+      "lines": 66
+    },
+    {
+      "no": "02",
+      "id": "02-youtube-shorts",
+      "short": "유튜브 쇼츠",
+      "title": "클로드한테 유튜브 쇼츠 채널을 맡겼습니다",
+      "desc": "소재·대본·썸네일·검수·예약을 channel.md 하나로",
+      "workflow": [
+        "소재",
+        "대본",
+        "썸네일",
+        "검수",
+        "예약"
+      ],
+      "file": "guides/02-youtube-shorts.md",
+      "chars": 1075,
+      "lines": 64
+    },
+    {
+      "no": "03",
+      "id": "03-review-500",
+      "short": "리뷰 500개",
+      "title": "쇼핑몰 리뷰 500개 분석, AI한테 맡겼습니다",
+      "desc": "리뷰 500개에서 불만 TOP5와 상세페이지 첫 3줄까지",
+      "workflow": [
+        "수집",
+        "불만",
+        "문구",
+        "검수",
+        "개선"
+      ],
+      "file": "guides/03-review-500.md",
+      "chars": 949,
+      "lines": 63
+    },
+    {
+      "no": "04",
+      "id": "04-morning-newsletter",
+      "short": "뉴스레터",
+      "title": "매일 아침 뉴스레터, 5분 만에 자동 발행",
+      "desc": "기사 10개 중 3개만 골라 07:00 발송 초안까지",
+      "workflow": [
+        "수집",
+        "요약",
+        "톤",
+        "검수",
+        "발송"
+      ],
+      "file": "guides/04-morning-newsletter.md",
+      "chars": 939,
+      "lines": 64
+    },
+    {
+      "no": "05",
+      "id": "05-household-budget",
+      "short": "가계부",
+      "title": "영수증·카드내역 가계부, AI 비서한테 넘겼습니다",
+      "desc": "카드내역 분류부터 월말 리포트까지, 번호는 남기지 않게",
+      "workflow": [
+        "분류",
+        "고정비",
+        "요약",
+        "경고",
+        "리포트"
+      ],
+      "file": "guides/05-household-budget.md",
+      "chars": 909,
+      "lines": 63
+    }
+  ]
+}

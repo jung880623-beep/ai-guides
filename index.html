@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아힝 AI 자동화 지침서 모음</title>
+<meta name="description" content="AI 자동화 릴스에 나온 복붙용 프롬프트와 설계도(.md)를 바로 복사하거나 내려받으세요. 블로그·쇼츠·리뷰 분석·뉴스레터·가계부 5편.">
+<meta name="theme-color" content="#FFFDF6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="아힝 AI 자동화 지침서 모음">
+<meta property="og:description" content="영상 속 복붙용 프롬프트·설계도(.md)를 바로 복사하거나 내려받으세요">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF7A45'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='bold' fill='%23FFFDF6' text-anchor='middle'%3E%E3%85%87%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream:#FFFDF6;
+    --ink:#14130F;
+    --sub:#6E6A61;
+    --orange:#FF7A45;
+    --orange-deep:#E85F2A;
+    --orange-soft:#FFEDE4;
+    --line:#EFE6D6;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.55;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px}
+
+  /* ── hero ── */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:34px 0 22px;
+    background:
+      radial-gradient(120% 80% at 50% -20%, #FFE6D9 0%, rgba(255,253,246,0) 62%),
+      var(--cream);
+    border-bottom:1px solid var(--line);
+  }
+  .pill{
+    display:inline-block;
+    padding:5px 11px;
+    border-radius:999px;
+    background:var(--orange);
+    color:#fff;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.02em;
+  }
+  h1{
+    margin:13px 0 8px;
+    font-size:26px;
+    line-height:1.28;
+    letter-spacing:-.02em;
+    font-weight:800;
+  }
+  h1 em{font-style:normal;color:var(--orange-deep)}
+  .sub{
+    margin:0;
+    font-size:14px;
+    color:var(--sub);
+    line-height:1.6;
+  }
+  .home{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:16px;
+    padding:9px 14px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#fff;
+    color:var(--ink);
+    font-size:13px;
+    font-weight:600;
+    text-decoration:none;
+  }
+  .home:active{background:var(--orange-soft)}
+
+  /* ── chips ── */
+  .chipbar{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(255,253,246,.94);
+    backdrop-filter:saturate(180%) blur(10px);
+    -webkit-backdrop-filter:saturate(180%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .chips{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:10px 18px;
+    scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;
+    padding:7px 12px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#fff;
+    color:var(--sub);
+    font-size:12.5px;
+    font-weight:600;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .chip b{color:var(--orange-deep);font-weight:800;margin-right:4px}
+
+  /* ── cards ── */
+  main{padding:18px 0 8px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:16px 15px 13px;
+    margin-bottom:14px;
+    box-shadow:0 1px 2px rgba(20,19,15,.03), 0 8px 22px rgba(20,19,15,.035);
+    scroll-margin-top:64px;
+  }
+  .card-head{display:flex;gap:11px}
+  .no{
+    flex:0 0 auto;
+    width:38px;height:38px;
+    border-radius:12px;
+    background:var(--orange-soft);
+    color:var(--orange-deep);
+    font-size:15px;
+    font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    letter-spacing:-.02em;
+  }
+  .card h2{
+    margin:1px 0 5px;
+    font-size:16.5px;
+    line-height:1.38;
+    letter-spacing:-.015em;
+    font-weight:700;
+  }
+  .desc{margin:0;font-size:13px;color:var(--sub);line-height:1.55}
+
+  .flow{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:5px;
+    margin:12px 0 0 49px;
+    font-size:11.5px;
+    color:var(--sub);
+  }
+  .flow span{
+    padding:3px 7px;
+    border-radius:6px;
+    background:#FAF6EC;
+    border:1px solid #F2EADA;
+    font-weight:600;
+  }
+  .flow i{font-style:normal;color:#C9BFA9;font-size:10px}
+
+  .actions{
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+  }
+  .btn{
+    flex:1 1 0;
+    min-height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:0 10px;
+    border-radius:12px;
+    font-size:13.5px;
+    font-weight:700;
+    font-family:inherit;
+    text-decoration:none;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .06s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn.primary{background:var(--orange);color:#fff;box-shadow:0 4px 12px rgba(255,122,69,.28)}
+  .btn.primary:active{background:var(--orange-deep)}
+  .btn.primary.done{background:#2E9E6B;box-shadow:none}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:active{background:#FAF6EC}
+
+  .toggle{
+    width:100%;
+    margin-top:9px;
+    padding:9px 2px 4px;
+    border:0;
+    background:none;
+    color:var(--sub);
+    font-family:inherit;
+    font-size:12.5px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    cursor:pointer;
+  }
+  .toggle .chev{transition:transform .18s ease;font-size:10px}
+  .toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+  .preview{
+    margin-top:6px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:#FCFAF3;
+    max-height:58vh;
+    overflow:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .preview pre{
+    margin:0;
+    padding:13px 13px 15px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,"DIB 해볼수","Courier New",monospace;
+    font-size:12px;
+    line-height:1.72;
+    color:#33312B;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+  }
+  .preview .loading{padding:14px;font-size:12.5px;color:var(--sub)}
+
+  /* ── how to ── */
+  .howto{
+    margin:8px 0 0;
+    padding:16px 15px;
+    border-radius:16px;
+    background:var(--orange-soft);
+    border:1px solid #FFDCCB;
+  }
+  .howto h3{margin:0 0 9px;font-size:14px;font-weight:800;color:var(--orange-deep)}
+  .howto ol{margin:0;padding-left:18px;font-size:13px;color:#4A4740;line-height:1.75}
+
+  footer{
+    padding:22px 0 40px;
+    text-align:center;
+    font-size:12px;
+    color:#9A9487;
+    line-height:1.7;
+  }
+  footer a{color:var(--orange-deep);font-weight:700;text-decoration:none}
+
+  /* ── toast ── */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:26px;
+    transform:translate(-50%, 14px);
+    padding:11px 20px;
+    border-radius:999px;
+    background:#14130F;
+    color:#fff;
+    font-size:13.5px;
+    font-weight:700;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+    z-index:60;
+    box-shadow:0 10px 26px rgba(0,0,0,.22);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="pill">무료 배포 · 복붙용</span>
+    <h1>아힝 <em>AI 자동화</em> 지침서 모음</h1>
+    <p class="sub">영상 속 복붙용 프롬프트·설계도(.md)를<br>바로 복사하거나 내려받으세요</p>
+    <a class="home" href="https://litt.ly/ski123a">← 리틀리로 돌아가기</a>
+  </div>
+</header>
+
+<div class="chipbar">
+  <nav class="chips" id="chips" aria-label="지침서 바로 가기"></nav>
+</div>
+
+<main class="wrap">
+  <div id="list"></div>
+
+  <section class="howto">
+    <h3>이렇게 쓰세요</h3>
+    <ol>
+      <li><b>프롬프트 복사</b>를 눌러 AI(챗GPT·클로드 등)에게 붙여넣습니다.</li>
+      <li>지침서 파일(<b>rules.md</b>·<b>channel.md</b> 등)을 먼저 저장하고, 프롬프트에서 <b>"지침서를 먼저 읽고 써줘"</b>라고 한 줄 붙입니다.</li>
+      <li>5단계는 <b>한 번에 하나씩</b> 넣습니다. 결과를 눈으로 한 번 확인한 뒤 다음 단계로 넘어가세요.</li>
+    </ol>
+  </section>
+
+  <footer>
+    계정 아이디·수익·주소·카드번호 같은 개인정보는 프롬프트에 넣지 마세요.<br>
+    <a href="https://litt.ly/ski123a">litt.ly/ski123a</a> · 새 지침서는 계속 추가됩니다
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사됨!</div>
+
+<script>
+(function () {
+  var listEl = document.getElementById('list');
+  var chipsEl = document.getElementById('chips');
+  var toastEl = document.getElementById('toast');
+  var texts = {};       // id -> raw markdown
+  var meta = {};        // id -> guide object
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1600);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error('copy failed'));
+    });
+  }
+
+  function buildCard(g) {
+    var card = el('article', 'card');
+    card.id = 'g-' + g.no;
+
+    var head = el('div', 'card-head');
+    head.appendChild(el('div', 'no', g.no));
+    var box = el('div');
+    box.appendChild(el('h2', null, g.title));
+    box.appendChild(el('p', 'desc', g.desc));
+    head.appendChild(box);
+    card.appendChild(head);
+
+    if (g.workflow && g.workflow.length) {
+      var flow = el('div', 'flow');
+      g.workflow.forEach(function (w, i) {
+        if (i) flow.appendChild(el('i', null, '→'));
+        flow.appendChild(el('span', null, w));
+      });
+      card.appendChild(flow);
+    }
+
+    var actions = el('div', 'actions');
+    var copyBtn = el('button', 'btn primary', '프롬프트 복사');
+    copyBtn.type = 'button';
+    var dl = el('a', 'btn ghost', '.md 다운로드');
+    dl.href = g.file;
+    dl.setAttribute('download', g.file.split('/').pop());
+    actions.appendChild(copyBtn);
+    actions.appendChild(dl);
+    card.appendChild(actions);
+
+    var toggle = el('button', 'toggle');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-expanded', 'false');
+    var tLabel = el('span', null, '본문 미리보기');
+    toggle.appendChild(tLabel);
+    toggle.appendChild(el('span', 'chev', '▼'));
+    card.appendChild(toggle);
+
+    var pane = el('div', 'preview');
+    pane.hidden = true;
+    var pre = el('pre');
+    var preLoaded = false;
+    pane.appendChild(el('div', 'loading', '불러오는 중…'));
+    card.appendChild(pane);
+
+    function fillPreview() {
+      if (preLoaded) return;
+      var txt = texts[g.id];
+      if (txt == null) {
+        pane.innerHTML = '';
+        pane.appendChild(el('div', 'loading', '미리보기를 불러오지 못했습니다. 위의 .md 다운로드로 받아 주세요.'));
+        preLoaded = true;
+        return;
+      }
+      pre.textContent = txt;
+      pane.innerHTML = '';
+      pane.appendChild(pre);
+      preLoaded = true;
+    }
+
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      tLabel.textContent = open ? '본문 미리보기' : '본문 접기';
+      pane.hidden = open;
+      if (!open) fillPreview();
+    });
+
+    copyBtn.addEventListener('click', function () {
+      function mark() {
+        copyBtn.textContent = '복사됨!';
+        copyBtn.classList.add('done');
+        toast('복사됨! AI에 붙여넣으세요');
+        setTimeout(function () {
+          copyBtn.textContent = '프롬프트 복사';
+          copyBtn.classList.remove('done');
+        }, 2000);
+      }
+      var txt = texts[g.id];
+      if (txt != null) {
+        copyText(txt).then(mark).catch(function () { toast('복사에 실패했어요. 미리보기를 길게 눌러 복사하세요'); });
+        return;
+      }
+      fetch(g.file, { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (t) { texts[g.id] = t; return copyText(t); })
+        .then(mark)
+        .catch(function () { toast('복사에 실패했어요. .md를 내려받아 주세요'); });
+    });
+
+    return card;
+  }
+
+  function render(data) {
+    var guides = data.guides || [];
+    guides.forEach(function (g) {
+      meta[g.id] = g;
+      chipsEl.appendChild(makeChip(g));
+    });
+    guides.forEach(function (g) { listEl.appendChild(buildCard(g)); });
+
+    // preload every guide text once
+    guides.forEach(function (g) {
+      fetch(g.file, { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (t) { texts[g.id] = t; })
+        .catch(function () { /* left null -> card shows download hint */ });
+    });
+
+    document.documentElement.setAttribute('data-ready', '1');
+  }
+
+  function makeChip(g) {
+    var a = el('a', 'chip');
+    a.href = '#g-' + g.no;
+    var b = el('b', null, g.no);
+    a.appendChild(b);
+    a.appendChild(document.createTextNode(g.short || g.title));
+    return a;
+  }
+
+  fetch('guides.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(function () {
+      listEl.appendChild(el('p', 'desc', '목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.'));
+    });
+})();
+</script>
+</body>
+</html>
