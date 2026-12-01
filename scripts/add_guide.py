@@ -37,7 +37,8 @@ BANNED = [
     (r"open\.kakao\.com", "오픈채팅 링크는 금지 상태입니다"),
     (r"0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}", "전화번호로 보이는 숫자"),
     (r"\b\d{6}[-.\s]?[1-4]\d{6}\b", "주민등록번호 형식"),
-    (r"\b\d{2,3}[-.\s]\d{2,6}[-.\s]\d{2,6}[-.\s]?\d{0,3}\b(?=.*계좌)", "계좌번호로 보이는 숫자"),
+    (r"\b\d{2,3}[-.\s]?\d{3,4}[-.\s]?\d{4}\b(?=[^\n]{0,10}계좌)|계좌[^\n]{0,15}\d{2,4}(?:[-.\s]?\d{2,7}){1,3}", "계좌번호로 보이는 숫자"),
+    (r"\b\d{4}[- ]\d{4}[- ]\d{4}[- ]\d{4}\b", "카드번호 형식(16자리)"),
     (r"(?i)\b(sk-|ghp_|github_pat_|xoxb-|AIza)[A-Za-z0-9_\-]{10,}", "API 키 형태 문자열"),
     (r"(?i)api[\s_-]?key\s*[:=]", "API 키 표기"),
 ]
@@ -66,7 +67,7 @@ def extract_first_comment(text: str) -> str:
 
 def slugify(s: str) -> str:
     s = s.strip().lower()
-    s = re.sub(r"[^a-z0-9가-힣]+", "-", s).strip("-")
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
     return s or "guide"
 
 
@@ -105,6 +106,8 @@ def main() -> None:
         fail(f"{no}편이 이미 있습니다. --no 로 다른 번호를 주세요.")
 
     gid = args.gid or f"{no}-{slugify(args.title)[:24]}"
+    if not args.gid and gid == f"{no}-guide":
+        print("안내: --id 로 영문 파일 이름을 지정하면 URL이 깔끔해집니다(예: --id 06-purchase-order)")
     if any(g["id"] == gid for g in guides):
         fail(f"id가 이미 있습니다: {gid}")
 
