@@ -3,7 +3,7 @@
     "title": "아힝 AI 자동화 지침서 모음",
     "subtitle": "영상 속 복붙용 프롬프트·설계도(.md)를 바로 복사하거나 내려받으세요",
     "home": "https://litt.ly/ski123a",
-    "updated": "2026-12-02"
+    "updated": "2026-12-03"
   },
   "guides": [
     {
@@ -150,6 +150,21 @@
       "file": "guides/09-shorts-script.md",
       "chars": 616,
       "lines": 51
+    },
+    {
+      "no": "10",
+      "id": "10-claude-reels-edit",
+      "short": "릴스 편집",
+      "title": "클로드한테 릴스 편집 맡기기 (3시간 → 30분)",
+      "desc": "잘 된 릴스 링크 하나로 규칙 5줄을 뽑아 내 원본을 자동 컷·자막까지",
+      "workflow": [
+        "레퍼런스",
+        "원본",
+        "손보기"
+      ],
+      "file": "guides/10-claude-reels-edit.md",
+      "chars": 972,
+      "lines": 59
     }
   ]
 }
