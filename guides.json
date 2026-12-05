@@ -3,7 +3,7 @@
     "title": "아힝 AI 자동화 지침서 모음",
     "subtitle": "영상 속 복붙용 프롬프트·설계도(.md)를 바로 복사하거나 내려받으세요",
     "home": "https://litt.ly/ski123a",
-    "updated": "2026-12-03"
+    "updated": "2026-12-05"
   },
   "guides": [
     {
@@ -165,6 +165,66 @@
       "file": "guides/10-claude-reels-edit.md",
       "chars": 972,
       "lines": 59
+    },
+    {
+      "no": "11",
+      "id": "11-blog-3rules",
+      "short": "블로그 3개",
+      "title": "AI 비서한테 블로그 세 개 맡기기",
+      "desc": "규칙 파일 한 장으로 소재·초안·검수·예약, 하루 6시간 → 30분",
+      "workflow": [
+        "규칙 파일",
+        "초안·예약",
+        "확인"
+      ],
+      "file": "guides/11-blog-3rules.md",
+      "chars": 984,
+      "lines": 63
+    },
+    {
+      "no": "12",
+      "id": "12-verify-3checks",
+      "short": "사후 검증",
+      "title": "AI한테 '됐다'는 말 믿지 않는 법",
+      "desc": "링크·게시물 번호·시각, 세 줄만 확인하면 조용한 실패가 줄어요",
+      "workflow": [
+        "링크 확인",
+        "번호 확인",
+        "시각 확인"
+      ],
+      "file": "guides/12-verify-3checks.md",
+      "chars": 751,
+      "lines": 53
+    },
+    {
+      "no": "13",
+      "id": "13-free-3tools-shorts",
+      "short": "무료 3툴",
+      "title": "무료 AI 영상 툴 3개로 20초 쇼츠",
+      "desc": "이미지 → 움직임 → 자막·목소리, 0원으로 20초 쇼츠",
+      "workflow": [
+        "이미지",
+        "움직임",
+        "자막·목소리"
+      ],
+      "file": "guides/13-free-3tools-shorts.md",
+      "chars": 834,
+      "lines": 62
+    },
+    {
+      "no": "14",
+      "id": "14-shop-3platforms",
+      "short": "3곳 업로드",
+      "title": "쇼핑 쇼츠 하루 3곳 동시 업로드",
+      "desc": "영상 1개·캡션 길이만·링크는 첫 댓글, 세 곳에 한 번에",
+      "workflow": [
+        "영상 1개",
+        "캡션 맞추기",
+        "첫 댓글"
+      ],
+      "file": "guides/14-shop-3platforms.md",
+      "chars": 778,
+      "lines": 62
     }
   ]
 }
